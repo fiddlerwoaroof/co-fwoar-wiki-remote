@@ -1,0 +1,17 @@
+[package]
+name = "wiki-remote"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "The wiki's MCP tools for an agent somewhere else: over Iroh, by pairing"
+
+[dependencies]
+anyhow = "1"
+iroh = "1"
+iroh-tickets = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "time"] }
+
+[profile.release]
+opt-level = "s"
+strip = true
